@@ -1,0 +1,16 @@
+# Jekyll build output
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+
+# Bundler / Ruby (local install)
+.bundle/
+vendor/
+Gemfile.lock
+
+# Browser automation (local verification only)
+.playwright-cli/
+
+# OS
+.DS_Store

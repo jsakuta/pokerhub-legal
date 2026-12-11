@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: 'ja' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#02091F">
+  <title>{{ page.title }}</title>
+  {% seo %}
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ '/assets/styles.css' | relative_url }}">
+</head>
+<body class="doc-page" data-doc="{{ page.doc_type }}">
+
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+
+  {%- comment -%} 同言語内の文書リンク / 同文書の別言語リンクを算出 {%- endcomment -%}
+  {%- if page.doc_type == 'terms' -%}
+    {%- assign is_terms = true -%}
+    {%- assign ja_doc = '/ja/terms/' -%}{%- assign en_doc = '/en/terms/' -%}
+  {%- else -%}
+    {%- assign is_terms = false -%}
+    {%- assign ja_doc = '/ja/' -%}{%- assign en_doc = '/en/' -%}
+  {%- endif -%}
+  {%- if page.lang == 'en' -%}
+    {%- assign pp_link = '/en/' -%}{%- assign terms_link = '/en/terms/' -%}
+  {%- else -%}
+    {%- assign pp_link = '/ja/' -%}{%- assign terms_link = '/ja/terms/' -%}
+  {%- endif -%}
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="{{ '/' | relative_url }}" aria-label="POKERHUB">
+        <img class="brand__logo" src="{{ '/assets/logo-header.png' | relative_url }}" alt="POKERHUB" width="142" height="30">
+      </a>
+      <nav class="nav" aria-label="{% if page.lang == 'en' %}Documents{% else %}文書{% endif %}">
+        <div class="nav__group nav__group--docs">
+          <a class="nav__tab{% unless is_terms %} is-active{% endunless %}" href="{{ pp_link | relative_url }}"{% unless is_terms %} aria-current="page"{% endunless %}>{% if page.lang == 'en' %}Privacy{% else %}プライバシー{% endif %}</a>
+          <a class="nav__tab{% if is_terms %} is-active{% endif %}" href="{{ terms_link | relative_url }}"{% if is_terms %} aria-current="page"{% endif %}>{% if page.lang == 'en' %}Terms{% else %}利用規約{% endif %}</a>
+        </div>
+        <div class="nav__group nav__group--lang">
+          <a class="nav__lang{% if page.lang != 'en' %} is-active{% endif %}" href="{{ ja_doc | relative_url }}" hreflang="ja"{% if page.lang != 'en' %} aria-current="true"{% endif %}>JA</a>
+          <span class="nav__sep" aria-hidden="true"></span>
+          <a class="nav__lang{% if page.lang == 'en' %} is-active{% endif %}" href="{{ en_doc | relative_url }}" hreflang="en"{% if page.lang == 'en' %} aria-current="true"{% endif %}>EN</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="toc" id="toc" aria-label="{% if page.lang == 'en' %}On this page{% else %}目次{% endif %}">
+      <p class="toc__title">{% if page.lang == 'en' %}On this page{% else %}このページの目次{% endif %}</p>
+      <nav class="toc__nav" id="toc-nav"></nav>
+    </aside>
+
+    <main class="doc-main">
+      <article class="doc-article">
+        <header class="doc-head">
+          <p class="doc-eyebrow">
+            <span class="doc-eyebrow__dot" aria-hidden="true"></span>
+            {% if page.lang == 'en' %}POKERHUB · Legal{% else %}POKERHUB · 法的文書{% endif %}
+          </p>
+          <h1 class="doc-title">{{ page.doc_title | default: page.title }}</h1>
+          {% if page.doc_subtitle %}<p class="doc-subtitle">{{ page.doc_subtitle }}</p>{% endif %}
+          <div class="doc-meta">
+            <span class="doc-meta__item">
+              <span class="doc-meta__label">{% if page.lang == 'en' %}Last updated{% else %}最終更新{% endif %}</span>
+              <span class="doc-meta__value">{{ page.last_updated }}</span>
+            </span>
+            <span class="doc-meta__item">
+              <span class="doc-meta__label">{% if page.lang == 'en' %}Other language{% else %}言語{% endif %}</span>
+              <a class="doc-meta__value doc-meta__link" href="{% if page.lang == 'en' %}{{ ja_doc | relative_url }}{% else %}{{ en_doc | relative_url }}{% endif %}">{% if page.lang == 'en' %}日本語{% else %}English{% endif %}</a>
+            </span>
+          </div>
+        </header>
+
+        <div class="doc-body">
+          {{ content }}
+        </div>
+      </article>
+
+      <footer class="site-footer">
+        <div class="site-footer__brand">
+          <span class="brand__mark brand__mark--sm" aria-hidden="true"></span>
+          POKERHUB
+        </div>
+        <nav class="site-footer__links" aria-label="{% if page.lang == 'en' %}Footer{% else %}フッター{% endif %}">
+          <a href="{{ pp_link | relative_url }}">{% if page.lang == 'en' %}Privacy Policy{% else %}プライバシーポリシー{% endif %}</a>
+          <a href="{{ terms_link | relative_url }}">{% if page.lang == 'en' %}Terms of Service{% else %}利用規約{% endif %}</a>
+          <a href="{{ '/CHANGELOG.html' | relative_url }}">{% if page.lang == 'en' %}Changelog{% else %}改訂履歴{% endif %}</a>
+        </nav>
+        <p class="site-footer__legal">© 2026 POKERHUB. All rights reserved.</p>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+  (function () {
+    var body = document.querySelector('.doc-body');
+    var tocNav = document.getElementById('toc-nav');
+    var tocAside = document.getElementById('toc');
+    var progress = document.getElementById('reading-progress');
+
+    // --- 目次生成 (本文 h2 を収集) ---
+    var headings = body ? Array.prototype.slice.call(body.querySelectorAll('h2')) : [];
+    var links = [];
+
+    // --- テーブルを横スクロール用ラッパで包む ---
+    if (body) {
+      Array.prototype.slice.call(body.querySelectorAll('table')).forEach(function (t) {
+        if (t.parentNode && t.parentNode.classList.contains('table-wrap')) { return; }
+        var w = document.createElement('div');
+        w.className = 'table-wrap';
+        t.parentNode.insertBefore(w, t);
+        w.appendChild(t);
+      });
+    }
+
+    if (tocNav && headings.length) {
+      headings.forEach(function (h, i) {
+        if (!h.id) { h.id = 'sec-' + (i + 1); }
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.className = 'toc__link';
+        var raw = h.textContent.trim();
+        a.innerHTML = '<span class="toc__num">' + String(i + 1).padStart(2, '0') + '</span><span class="toc__text">' + raw + '</span>';
+        tocNav.appendChild(a);
+        links.push(a);
+      });
+    } else if (tocAside) {
+      tocAside.classList.add('is-empty');
+    }
+
+    // --- スクロールスパイ ---
+    if ('IntersectionObserver' in window && headings.length) {
+      var byId = {};
+      links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+      var spy = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            links.forEach(function (a) { a.classList.remove('is-current'); });
+            var cur = byId[e.target.id];
+            if (cur) { cur.classList.add('is-current'); }
+          }
+        });
+      }, { rootMargin: '-12% 0px -75% 0px', threshold: 0 });
+      headings.forEach(function (h) { spy.observe(h); });
+    }
+
+    // --- 読書プログレスバー ---
+    function onScroll() {
+      if (!progress) { return; }
+      var docEl = document.documentElement;
+      var max = docEl.scrollHeight - docEl.clientHeight;
+      var pct = max > 0 ? (docEl.scrollTop || document.body.scrollTop) / max : 0;
+      progress.style.transform = 'scaleX(' + Math.min(1, Math.max(0, pct)) + ')';
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // --- スムーズスクロール (ヘッダー高さ補正) ---
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href^="#"]');
+      if (!a) { return; }
+      var id = a.getAttribute('href').slice(1);
+      var target = document.getElementById(id);
+      if (!target) { return; }
+      e.preventDefault();
+      var top = target.getBoundingClientRect().top + window.pageYOffset - 88;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: top, behavior: reduce ? 'auto' : 'smooth' });
+      history.replaceState(null, '', '#' + id);
+    });
+  })();
+  </script>
+</body>
+</html>

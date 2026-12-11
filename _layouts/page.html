@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: 'ja' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#02091F">
+  <title>{{ page.title }}</title>
+  {% seo %}
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ '/assets/styles.css' | relative_url }}">
+</head>
+<body class="doc-page" data-doc="page">
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="{{ '/' | relative_url }}" aria-label="POKERHUB">
+        <img class="brand__logo" src="{{ '/assets/logo-header.png' | relative_url }}" alt="POKERHUB" width="142" height="30">
+      </a>
+      <nav class="nav" aria-label="{% if page.lang == 'en' %}Navigation{% else %}ナビゲーション{% endif %}">
+        <a class="nav__back" href="{{ '/' | relative_url }}">{% if page.lang == 'en' %}← Back to top{% else %}← 法的文書トップ{% endif %}</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="layout layout--narrow">
+    <main class="doc-main">
+      <article class="doc-article">
+        <header class="doc-head">
+          <p class="doc-eyebrow">
+            <span class="doc-eyebrow__dot" aria-hidden="true"></span>
+            {% if page.lang == 'en' %}POKERHUB · Legal{% else %}POKERHUB · 法的文書{% endif %}
+          </p>
+          <h1 class="doc-title">{{ page.doc_title | default: page.title }}</h1>
+          {% if page.doc_subtitle %}<p class="doc-subtitle">{{ page.doc_subtitle }}</p>{% endif %}
+        </header>
+
+        <div class="doc-body doc-body--plain">
+          {{ content }}
+        </div>
+      </article>
+
+      <footer class="site-footer">
+        <div class="site-footer__brand">
+          <span class="brand__mark brand__mark--sm" aria-hidden="true"></span>
+          POKERHUB
+        </div>
+        <nav class="site-footer__links" aria-label="{% if page.lang == 'en' %}Footer{% else %}フッター{% endif %}">
+          <a href="{{ '/ja/' | relative_url }}">プライバシーポリシー</a>
+          <a href="{{ '/ja/terms/' | relative_url }}">利用規約</a>
+          <a href="{{ '/' | relative_url }}">トップ</a>
+        </nav>
+        <p class="site-footer__legal">© 2026 POKERHUB. All rights reserved.</p>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

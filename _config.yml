@@ -1,0 +1,27 @@
+title: POKERHUB — Legal & Privacy
+description: Privacy Policy and Terms of Service for POKERHUB
+baseurl: "/pokerhub-legal"
+url: "https://jsakuta.github.io"
+locale: ja_JP
+repository: jsakuta/pokerhub-legal
+markdown: kramdown
+# カスタムレイアウト (_layouts/) を使用するためテーマは無効化
+
+# Plugins
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+# Default front matter
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+
+# Exclude from build
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - .github/
