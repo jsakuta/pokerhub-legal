@@ -36,8 +36,9 @@ last_updated: 2026-12-12
 ### Advertising-related information (collected after advertising is introduced)
 - iOS: IDFA (only when permitted via App Tracking Transparency)
 - Android: Advertising ID
+- Web: Cookies and similar identifiers, browser information, and viewed page URLs (after Google AdSense is introduced on the web version)
 - Device information (model, OS version, screen size, network type)
-- IP address (sent to Google AdMob during ad delivery)
+- IP address (sent to Google AdMob / Google AdSense during ad delivery)
 
 > POKERHUB does **NOT** collect location data, contacts, photos, camera, or microphone.
 
@@ -68,12 +69,13 @@ last_updated: 2026-12-12
 
 > Although the provider, Supabase Inc., is a United States company, the **data for POKERHUB's production project is stored in Australia (Sydney)**.
 
-### Google AdMob (Ad Delivery)
+### Google AdMob / Google AdSense (Ad Delivery, after introduction)
 - Provider: Google LLC (United States)
-- Data shared: All data described under "Advertising-related information" above
+- Data shared: All data described under "Advertising-related information" above (via Google AdMob on mobile apps and Google AdSense on the web version)
 - Purpose: Ad delivery, measurement, invalid click detection
 - Cross-border transfer: United States
 - Google's Privacy Policy: https://policies.google.com/privacy
+- How Google uses information from sites or apps that use our services: https://policies.google.com/technologies/partner-sites
 
 ### Apple (Sign in with Apple; SKAdNetwork after advertising is introduced)
 - Provider: Apple Inc. (United States)
@@ -98,11 +100,14 @@ last_updated: 2026-12-12
 
 ## Cookies & Tracking Technologies
 
-- The POKERHUB app itself does NOT use cookies (mobile app)
-- The web version does NOT use cookies either. It uses browser storage (localStorage) to keep you signed in. The analytics (Cloudflare Web Analytics) does not use cookies
-- Google AdMob uses its own tracking technologies (IDFA / Advertising ID, etc.) for ad delivery and measurement
-- On iOS, IDFA is shared with AdMob **only** when the user permits via App Tracking Transparency (ATT)
-- EU/EEA users are shown a User Messaging Platform (UMP) Consent Form to manage their consent
+- The POKERHUB mobile app itself does NOT use cookies
+- The web version uses browser storage (localStorage) to keep you signed in, and its analytics (Cloudflare Web Analytics) does NOT use cookies
+- Once advertising is introduced, ad-delivery identifiers and cookies may be used as follows:
+  - Mobile app (Google AdMob): Uses tracking technologies (IDFA / Advertising ID, etc.) for ad delivery and measurement. On iOS, IDFA is shared with AdMob **only** when the user permits via App Tracking Transparency (ATT)
+  - Web version (Google AdSense): Third-party vendors, including Google, may use **cookies** to serve ads based on a user's prior visits to this site or other websites
+- Opting out of personalized advertising:
+  - Web: You may opt out of personalized advertising by visiting [Google Ads Settings](https://adssettings.google.com/) or opt out of a third-party vendor's use of cookies for personalized advertising at [aboutads.info](https://www.aboutads.info/choices/)
+- Users in the EU/EEA, the UK, and Switzerland are shown a Google-certified Consent Management Platform (such as Google's User Messaging Platform / UMP) consent form to manage or withdraw consent
 
 ## Data Retention
 
@@ -110,7 +115,7 @@ last_updated: 2026-12-12
 |------|-----------------|
 | Account info, play history | Until account deletion |
 | Server logs (Supabase Auth / Edge Function) | About 1 day (Supabase Free plan log retention) |
-| Ad-related data (AdMob side, after ads are introduced) | Google's policy |
+| Ad-related data (Google AdMob / AdSense side, after ads are introduced) | Google's policy |
 
 Retention periods are based on the time necessary to achieve the purposes set out in this policy.
 
@@ -139,6 +144,7 @@ Under GDPR, you have the following rights:
 | **Lodge a complaint** | Your local Data Protection Authority |
 
 You can also withdraw consent for ad personalization at any time via:
+- Web: [Google Ads Settings](https://adssettings.google.com/) or the consent management link
 - iOS: Settings → POKERHUB → Allow Tracking
 - Android: Google Settings → Ads → Reset advertising ID
 
@@ -155,7 +161,7 @@ Personal data may be transferred to and stored in the following countries / regi
 | Country | Service | Legal basis |
 |---------|---------|-------------|
 | **Australia (Sydney)** | **Supabase (database & authentication; production data storage location)** | **Standard Contractual Clauses (SCC)** |
-| United States | Google AdMob, Google Sign in, Apple Sign in | Standard Contractual Clauses (SCC), or the EU–US Data Privacy Framework where the recipient is certified |
+| United States | Google AdMob / Google AdSense, Google Sign in, Apple Sign in | Standard Contractual Clauses (SCC), or the EU–US Data Privacy Framework where the recipient is certified |
 
 Australia is not covered by an EU adequacy decision; transfers to Supabase's Australian infrastructure rely on Standard Contractual Clauses (SCC) as the safeguard. For details on data protection in each country, please refer to each provider's privacy policy.
 

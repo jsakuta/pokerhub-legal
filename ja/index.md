@@ -37,8 +37,9 @@ POKERHUB が取得する情報は、次のとおりです。
 ### 広告関連情報 (広告機能の導入後に取得)
 - iOS: IDFA (App Tracking Transparency で許可された場合のみ)
 - Android: 広告 ID (Advertising ID)
+- Web: Cookie 等の識別子、ブラウザ情報、閲覧ページの URL (Web 版へ Google AdSense を導入後)
 - 端末情報 (機種、OS バージョン、画面サイズ、ネットワーク種別)
-- IP アドレス (広告配信時に Google AdMob へ送信)
+- IP アドレス (広告配信時に Google AdMob / Google AdSense へ送信)
 
 > POKERHUB は、**位置情報・連絡先・写真・カメラ・マイク**を一切取得しません。
 
@@ -73,12 +74,13 @@ POKERHUB は次のサービスを利用しており、これらのサービス�
 
 > 事業者である Supabase Inc. は米国法人ですが、POKERHUB が利用する本番プロジェクトの**データ保存先 (サーバー所在地) はオーストラリア (シドニー)** です。
 
-### Google AdMob (広告配信)
+### Google AdMob / Google AdSense (広告配信・導入後)
 - 提供事業者: Google LLC (米国)
-- 送信する情報: 上記「広告関連情報」のすべて
+- 送信する情報: 上記「広告関連情報」のすべて (アプリ版は Google AdMob、Web 版は Google AdSense を通じて送信)
 - 利用目的: 広告の配信、配信効果の測定、不正クリックの検知
 - 越境転送: 米国
 - Google のプライバシーポリシー: https://policies.google.com/privacy
+- Google のサービスを使用するサイトやアプリから収集した情報の Google による使用: https://policies.google.com/technologies/partner-sites
 
 ### Apple (Sign in with Apple／広告導入後: SKAdNetwork)
 - 提供事業者: Apple Inc. (米国)
@@ -104,12 +106,16 @@ POKERHUB は次のサービスを利用しており、これらのサービス�
 ## クッキー・トラッキング技術
 
 - POKERHUB アプリ本体は、**クッキーを使用しません** (モバイルアプリのため)
-- Web 版も、**クッキーを使用しません**。ログイン状態の保持には、ブラウザの保存領域 (localStorage) を使用します。アクセス解析 (Cloudflare Web Analytics) もクッキーを使いません
-- ただし Google AdMob は、**広告配信・効果測定のために独自のトラッキング技術** (IDFA / 広告 ID 等) を利用します
-- iOS では、**App Tracking Transparency (ATT)** によりユーザーが許可した場合のみ、IDFA を AdMob と共有します
-- EU 圏のユーザーには、**User Messaging Platform (UMP) の同意フォーム**が表示され、同意を管理できます
+- Web 版のログイン状態の保持にはブラウザの保存領域 (localStorage) を使用し、アクセス解析 (Cloudflare Web Analytics) もクッキーを使用しません
+- ただし、広告機能の導入後は以下のとおり広告配信用の識別子・クッキーが利用されます
+  - アプリ版 (Google AdMob): **広告配信・効果測定のために独自のトラッキング技術** (IDFA / 広告 ID 等) を利用します。iOS では **App Tracking Transparency (ATT)** によりユーザーが許可した場合のみ IDFA を共有します
+  - Web 版 (Google AdSense): Google を含む第三者配信事業者が **Cookie** を使用し、当サイトや他サイトへの過去のアクセス情報に基づいて広告を配信する場合があります
+- パーソナライズ広告の無効化 (オプトアウト):
+  - Web 版: [Google 広告設定](https://adssettings.google.com/) からパーソナライズ広告を無効にできます。また、[aboutads.info](https://www.aboutads.info/choices/) で第三者配信事業者のパーソナライズ広告用 Cookie を無効にすることもできます
+  - iOS: 端末の「設定 → POKERHUB → トラッキングを許可」からいつでも変更できます
+- EU・EEA・英国・スイスのユーザーには、Google 認定の同意管理ツール (**User Messaging Platform (UMP)** 等) の同意フォームが表示され、同意を管理・撤回できます
 
-> 広告 ID・IDFA・端末情報は、それ単体では運営者が特定の個人を識別しない情報 (個人情報保護法上の「個人関連情報」) ですが、AdMob 側で個人データと結び付けて利用される場合があります。POKERHUB は、これらを AdMob へ提供するにあたり、iOS の ATT および EU 圏の UMP を通じてユーザーの同意を取得した場合にかぎり提供し、個人情報保護法 第31条に基づく同意確認の措置を講じます。
+> 広告 ID・IDFA・Cookie・端末情報は、それ単体では運営者が特定の個人を識別しない情報 (個人情報保護法上の「個人関連情報」) ですが、Google 側で個人データと結び付けて利用される場合があります。POKERHUB は、これらを Google へ提供するにあたり、iOS の ATT および対象地域の同意管理ツールを通じて必要な同意確認の措置 (個人情報保護法 第31条) を講じます。
 
 ## 保存期間
 
@@ -117,7 +123,7 @@ POKERHUB は次のサービスを利用しており、これらのサービス�
 |--------|---------|
 | アカウント情報、プレイ履歴 | アカウント削除まで保存 |
 | サーバーログ (Supabase Auth / Edge Function) | 約 1 日 (Supabase Free プランのログ保持仕様) |
-| 広告関連データ (AdMob 側、広告導入後) | Google の仕様に従う |
+| 広告関連データ (Google AdMob / AdSense 側、広告導入後) | Google の仕様に従う |
 
 各データの保存期間は、本ポリシーに定める利用目的の達成に必要な範囲を基準とします。
 
@@ -157,7 +163,7 @@ POKERHUB の利用にあたり、ユーザーの個人情報は次の国・地�
 | 送信先の国 | サービス | 当該国の制度の概要 | 受領者が講じる措置 |
 |---------|---------|---------|---------|
 | **オーストラリア (シドニー)** | **Supabase (データベース・認証基盤。本番プロジェクトの保存先)** | OECD 加盟国で、Privacy Act 1988 による包括的な個人情報保護制度を有する | Supabase 社とのデータ処理契約 (DPA。標準契約条項を含む) に基づく安全管理措置 |
-| 米国 | Google AdMob、Google Sign in、Apple Sign in | 分野別の個人情報保護法制を採用 (包括的な連邦法は未制定) | 各社とのデータ処理契約に基づく安全管理措置 |
+| 米国 | Google AdMob / Google AdSense、Google Sign in、Apple Sign in | 分野別の個人情報保護法制を採用 (包括的な連邦法は未制定) | 各社とのデータ処理契約に基づく安全管理措置 |
 
 個人情報保護法 第28条に基づき、外国にある第三者へ個人データを提供することについて、本ポリシーへの同意をもってユーザーの同意を取得します。同意の前提として、移転先の国名・当該国の個人情報保護制度の概要・受領者が講じる措置を上表のとおりお示しします。各社の制度および措置の詳細は、各社のプライバシーポリシーもあわせてご確認ください。
 
