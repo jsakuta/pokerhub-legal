@@ -18,28 +18,28 @@
   <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
 
   {%- comment -%} 同言語内の文書リンク / 同文書の別言語リンクを算出 {%- endcomment -%}
-  {%- if page.doc_type == 'terms' -%}
-    {%- assign is_terms = true -%}
-    {%- assign ja_doc = '/ja/terms/' -%}{%- assign en_doc = '/en/terms/' -%}
-  {%- else -%}
-    {%- assign is_terms = false -%}
-    {%- assign ja_doc = '/ja/' -%}{%- assign en_doc = '/en/' -%}
-  {%- endif -%}
+  {%- assign doc = page.doc_type | default: 'privacy' -%}
+  {%- assign ja_doc = '/' | append: doc | append: '.html' -%}
+  {%- assign en_doc = '/en/' | append: doc | append: '.html' -%}
   {%- if page.lang == 'en' -%}
-    {%- assign pp_link = '/en/' -%}{%- assign terms_link = '/en/terms/' -%}
+    {%- assign base = '/en/' -%}
   {%- else -%}
-    {%- assign pp_link = '/ja/' -%}{%- assign terms_link = '/ja/terms/' -%}
+    {%- assign base = '/' -%}
   {%- endif -%}
+  {%- assign pp_link = base | append: 'privacy.html' -%}
+  {%- assign terms_link = base | append: 'terms.html' -%}
+  {%- assign support_link = base | append: 'support.html' -%}
 
   <header class="site-header">
     <div class="site-header__inner">
-      <a class="brand" href="{{ '/' | relative_url }}" aria-label="POKERHUB">
+      <a class="brand" href="{{ base | relative_url }}" aria-label="POKERHUB">
         <img class="brand__logo" src="{{ '/assets/logo-header.png' | relative_url }}" alt="POKERHUB" width="142" height="30">
       </a>
       <nav class="nav" aria-label="{% if page.lang == 'en' %}Documents{% else %}文書{% endif %}">
         <div class="nav__group nav__group--docs">
-          <a class="nav__tab{% unless is_terms %} is-active{% endunless %}" href="{{ pp_link | relative_url }}"{% unless is_terms %} aria-current="page"{% endunless %}>{% if page.lang == 'en' %}Privacy{% else %}プライバシー{% endif %}</a>
-          <a class="nav__tab{% if is_terms %} is-active{% endif %}" href="{{ terms_link | relative_url }}"{% if is_terms %} aria-current="page"{% endif %}>{% if page.lang == 'en' %}Terms{% else %}利用規約{% endif %}</a>
+          <a class="nav__tab{% if doc == 'privacy' %} is-active{% endif %}" href="{{ pp_link | relative_url }}"{% if doc == 'privacy' %} aria-current="page"{% endif %}>{% if page.lang == 'en' %}Privacy{% else %}プライバシー{% endif %}</a>
+          <a class="nav__tab{% if doc == 'terms' %} is-active{% endif %}" href="{{ terms_link | relative_url }}"{% if doc == 'terms' %} aria-current="page"{% endif %}>{% if page.lang == 'en' %}Terms{% else %}利用規約{% endif %}</a>
+          <a class="nav__tab{% if doc == 'support' %} is-active{% endif %}" href="{{ support_link | relative_url }}"{% if doc == 'support' %} aria-current="page"{% endif %}>{% if page.lang == 'en' %}Support{% else %}サポート{% endif %}</a>
         </div>
         <div class="nav__group nav__group--lang">
           <a class="nav__lang{% if page.lang != 'en' %} is-active{% endif %}" href="{{ ja_doc | relative_url }}" hreflang="ja"{% if page.lang != 'en' %} aria-current="true"{% endif %}>JA</a>
@@ -90,6 +90,7 @@
         <nav class="site-footer__links" aria-label="{% if page.lang == 'en' %}Footer{% else %}フッター{% endif %}">
           <a href="{{ pp_link | relative_url }}">{% if page.lang == 'en' %}Privacy Policy{% else %}プライバシーポリシー{% endif %}</a>
           <a href="{{ terms_link | relative_url }}">{% if page.lang == 'en' %}Terms of Service{% else %}利用規約{% endif %}</a>
+          <a href="{{ support_link | relative_url }}">{% if page.lang == 'en' %}Support{% else %}サポート{% endif %}</a>
           <a href="{{ '/CHANGELOG.html' | relative_url }}">{% if page.lang == 'en' %}Changelog{% else %}改訂履歴{% endif %}</a>
         </nav>
         <p class="site-footer__legal">© 2026 POKERHUB. All rights reserved.</p>

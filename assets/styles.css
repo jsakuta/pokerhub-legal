@@ -523,7 +523,7 @@ body {
 .hero__lead-en { color: var(--ink-mute); font-size: .92rem; letter-spacing: .01em; }
 
 .doc-cards { display: grid; gap: 1.4em; grid-template-columns: 1fr; }
-@media (min-width: 680px) { .doc-cards { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 860px) { .doc-cards { grid-template-columns: repeat(3, 1fr); } }
 
 .doc-card {
   background: var(--surface);

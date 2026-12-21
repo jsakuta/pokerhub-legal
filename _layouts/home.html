@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="{{ page.lang | default: 'ja' }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -23,42 +23,40 @@
     </div>
   </header>
 
+  {%- if page.lang == 'en' -%}{%- assign base = '/en/' -%}{%- else -%}{%- assign base = '/' -%}{%- endif -%}
   <main class="home">
     <section class="hero">
-      <h1 class="hero__title">プライバシーポリシーと利用規約</h1>
-      <p class="hero__lead">ご覧になる文書と言語を選択してください。<br><span class="hero__lead-en">Privacy Policy &amp; Terms of Service</span></p>
+      <h1 class="hero__title">{% if page.lang == 'en' %}Legal &amp; Support{% else %}法的文書とサポート{% endif %}</h1>
+      <p class="hero__lead">{% if page.lang == 'en' %}Privacy Policy, Terms of Service and Support for POKERHUB.<br><span class="hero__lead-en"><a href="{{ '/' | relative_url }}" hreflang="ja">日本語</a></span>{% else %}POKERHUB のプライバシーポリシー・利用規約・サポートです。<br><span class="hero__lead-en"><a href="{{ '/en/' | relative_url }}" hreflang="en">English</a></span>{% endif %}</p>
     </section>
-
-    <section class="doc-cards" aria-label="文書を選択 / Select a document">
+    <section class="doc-cards" aria-label="{% if page.lang == 'en' %}Select a document{% else %}文書を選択{% endif %}">
       <article class="doc-card">
         <span class="doc-card__icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.2 2.8 8 7 9 4.2-1 7-4.8 7-9V6l-7-3Z"/><path d="m9.3 11.8 1.9 1.9 3.6-3.8"/></svg>
         </span>
-        <h2 class="doc-card__title">プライバシーポリシー</h2>
-        <p class="doc-card__title-en">Privacy Policy</p>
-        <p class="doc-card__desc">取得する情報とその取り扱いについて<br><span>How we collect and handle your data</span></p>
-        <div class="doc-card__links">
-          <a class="pill" href="{{ '/ja/' | relative_url }}">日本語</a>
-          <a class="pill" href="{{ '/en/' | relative_url }}">English</a>
-        </div>
+        <h2 class="doc-card__title">{% if page.lang == 'en' %}Privacy Policy{% else %}プライバシーポリシー{% endif %}</h2>
+        <p class="doc-card__desc">{% if page.lang == 'en' %}How we collect and handle your data{% else %}取得する情報とその取り扱いについて{% endif %}</p>
+        <div class="doc-card__links"><a class="pill" href="{{ base | append: 'privacy.html' | relative_url }}">{% if page.lang == 'en' %}Read{% else %}読む{% endif %}</a></div>
       </article>
-
       <article class="doc-card">
         <span class="doc-card__icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z" transform="translate(-1 0)"/><path d="M13 3v4h4"/><path d="M8.5 12.5h6M8.5 15.5h6M8.5 9.5h2"/></svg>
         </span>
-        <h2 class="doc-card__title">利用規約</h2>
-        <p class="doc-card__title-en">Terms of Service</p>
-        <p class="doc-card__desc">本サービスの利用条件について<br><span>The terms for using the service</span></p>
-        <div class="doc-card__links">
-          <a class="pill" href="{{ '/ja/terms/' | relative_url }}">日本語</a>
-          <a class="pill" href="{{ '/en/terms/' | relative_url }}">English</a>
-        </div>
+        <h2 class="doc-card__title">{% if page.lang == 'en' %}Terms of Service{% else %}利用規約{% endif %}</h2>
+        <p class="doc-card__desc">{% if page.lang == 'en' %}The terms for using the service{% else %}本サービスの利用条件について{% endif %}</p>
+        <div class="doc-card__links"><a class="pill" href="{{ base | append: 'terms.html' | relative_url }}">{% if page.lang == 'en' %}Read{% else %}読む{% endif %}</a></div>
+      </article>
+      <article class="doc-card">
+        <span class="doc-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6"/><path d="M12 17h.01"/></svg>
+        </span>
+        <h2 class="doc-card__title">{% if page.lang == 'en' %}Support{% else %}サポート{% endif %}</h2>
+        <p class="doc-card__desc">{% if page.lang == 'en' %}Contact, bug reports and data deletion{% else %}お問い合わせ・不具合の報告・データの削除について{% endif %}</p>
+        <div class="doc-card__links"><a class="pill" href="{{ base | append: 'support.html' | relative_url }}">{% if page.lang == 'en' %}Read{% else %}読む{% endif %}</a></div>
       </article>
     </section>
-
     <p class="home-changelog">
-      <a href="{{ '/CHANGELOG.html' | relative_url }}">改訂履歴 / Changelog</a>
+      <a href="{{ '/CHANGELOG.html' | relative_url }}">{% if page.lang == 'en' %}Changelog{% else %}改訂履歴{% endif %}</a>
     </p>
   </main>
 
