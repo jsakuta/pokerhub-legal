@@ -7,3 +7,4 @@ POKERHUB の法務ページ（プライバシーポリシー・利用規約・�
 - 問い合わせのリンクは、1ページに1か所だけ置く。宛先は「POKERHUB お問い合わせ」の Google フォーム（日英兼用）で、メールアドレスは書かない
 - このリポジトリは公開なので、氏名・メールアドレス・住所を、ページにもコミットにも入れない
 - 文書を変えたら `CHANGELOG.md` に日付と変更点を足す
+- 日本語のページは語の途中で折れないよう、CSS で `word-break: keep-all` にし、組んだ HTML の文節の切れ目に `<wbr>` を入れる（GitHub Actions の `.github/scripts/ja_wbr.py`。BudouX で判定）。原稿の Markdown には `<wbr>` を書かない

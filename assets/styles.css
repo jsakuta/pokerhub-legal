@@ -58,6 +58,9 @@ body {
   line-break: strict;
 }
 
+/* 日本語は語の途中で折らない。折ってよい文節の切れ目は、組んだ HTML に <wbr> を入れてある（.github/scripts/ja_wbr.py。iOS の Safari は auto-phrase に未対応のため） */
+html[lang="ja"] body { word-break: keep-all; }
+
 ::selection { background: rgba(14, 116, 144, .16); }
 
 :focus-visible {
@@ -633,3 +636,6 @@ body {
   .table-wrap { box-shadow: none; }
   .doc-body h2 { break-after: avoid; }
 }
+
+/* 「プライバシーポリシー」の10文字が、幅 390px のスマホで1行に収まる大きさにする（34px では題名が「ー」だけ次の行へ折れた）。上の .doc-title より後に置く */
+@media (max-width: 430px) { .doc-title { font-size: 1.85rem; } }
