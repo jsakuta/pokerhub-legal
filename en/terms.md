@@ -56,7 +56,7 @@ When using the Service, you must not:
 ## Article 6. Usage Restrictions and Account Suspension
 
 - If you violate these Terms, the Operator may, without prior notice, restrict your use of the Service or suspend or delete your account.
-- You may delete your own account at any time from **Settings → Delete Account** within the app. The handling of data after deletion is governed by the [Privacy Policy](../).
+- You may delete your own account at any time from **Settings → Delete Account** within the app. The handling of data after deletion is governed by the [Privacy Policy](privacy.html).
 
 ## Article 7. Intellectual Property
 
@@ -66,7 +66,7 @@ When using the Service, you must not:
 ## Article 8. Advertising
 
 - The Service plans to introduce advertising in a future update.
-- The delivery of advertising and the handling of advertising-related information are described in the [Privacy Policy](../).
+- The delivery of advertising and the handling of advertising-related information are described in the [Privacy Policy](privacy.html).
 
 ## Article 9. Changes, Suspension, and Termination of the Service
 
@@ -94,7 +94,7 @@ When using the Service, you must not:
 
 - The Operator may change these Terms where the change benefits users generally, or where it is reasonable and not contrary to the purpose of the Service.
 - For changes that are disadvantageous to users or otherwise material, the Operator will announce the content of the change and its effective date in advance — before that effective date — via in-app notification or by posting on this page. If you continue to use the Service after the effective date, you are deemed to have agreed to the revised Terms.
-- The revision history is available in the [CHANGELOG](../../CHANGELOG.html).
+- The revision history is available in the [CHANGELOG](../CHANGELOG.html).
 
 ## Article 14. Governing Law and Jurisdiction
 
